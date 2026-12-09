@@ -1,0 +1,82 @@
+import { StyleSheet, Switch, View } from 'react-native';
+
+import { ShopHeader } from '@/components/shop-header';
+import { ShopPhotoCard } from '@/components/shop-photo/shop-photo-card';
+import { AppText } from '@/components/ui/app-text';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { Hero } from '@/components/ui/hero';
+import { IconBadge } from '@/components/ui/icon-badge';
+import { Screen } from '@/components/ui/screen';
+import { SectionHeader } from '@/components/ui/section-header';
+import { StatTile } from '@/components/ui/stat-tile';
+import { appConfig } from '@/config/app-config';
+import { palette, space } from '@/constants/tokens';
+import { setShopOpen } from '@/data/merchant-api';
+import { signOut, useSession } from '@/data/session';
+import { useShop } from '@/hooks/use-shop';
+
+export default function ShopScreen() {
+  const { open, products } = useShop();
+  const { email, name } = useSession();
+  const listed = products.filter((p) => p.available).length;
+  const low = products.filter((p) => p.stock <= appConfig.lowStockThreshold).length;
+
+  return (
+    <Screen
+      top={
+        <Hero>
+          <ShopHeader />
+        </Hero>
+      }>
+      <View style={styles.row}>
+        <StatTile icon="package" value={String(listed)} label="Listed" />
+        <StatTile icon="eye-off" value={String(products.length - listed)} label="Hidden" />
+        <StatTile icon="warning" value={String(low)} label="Running low" />
+      </View>
+
+      <SectionHeader title="Shop photo and location" />
+      <ShopPhotoCard />
+
+      <Card style={styles.toggleRow}>
+        <IconBadge name="power" tone={open ? 'success' : 'neutral'} size={44} />
+        <View style={styles.fill}>
+          <AppText variant="bodyBold">Accepting orders</AppText>
+          <AppText variant="caption" color="textMuted">
+            Turn off to pause new orders. Orders you already accepted stay on your list.
+          </AppText>
+        </View>
+        <Switch
+          accessibilityLabel="Accepting orders"
+          value={open}
+          onValueChange={setShopOpen}
+          trackColor={{ true: palette.brand, false: palette.border }}
+        />
+      </Card>
+
+      <SectionHeader title="Account" />
+      <Card>
+        <View style={styles.toggleRow}>
+          <IconBadge name="user" tone="brand" size={44} round />
+          <View style={styles.fill}>
+            <AppText variant="bodyBold" numberOfLines={1}>
+              {name || 'Shop owner'}
+            </AppText>
+            {email ? (
+              <AppText variant="caption" color="textMuted" numberOfLines={1}>
+                {email}
+              </AppText>
+            ) : null}
+          </View>
+        </View>
+        <Button label="Sign out" variant="danger" icon="logout" onPress={() => void signOut()} />
+      </Card>
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  fill: { flex: 1, minWidth: 0 },
+  row: { flexDirection: 'row', gap: space.sm },
+  toggleRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },
+});
