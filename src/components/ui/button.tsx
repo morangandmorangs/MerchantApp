@@ -1,6 +1,7 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
-import { palette, radii, sizes, space } from '@/constants/tokens';
+import { palette, radii, shadows, sizes, space } from '@/constants/tokens';
 
 import { AppText } from './app-text';
 import { Icon, type IconName } from './icon';
@@ -31,6 +32,7 @@ export function Button({
   loading = false,
   disabled = false,
   flex = false,
+  pill = false,
 }: {
   label: string;
   onPress: () => void;
@@ -43,9 +45,12 @@ export function Button({
   loading?: boolean;
   disabled?: boolean;
   flex?: boolean;
+  /** Fully rounded ends; a tonal button loses its outline and a primary one gains a soft shadow. */
+  pill?: boolean;
 }) {
   const v = variants[variant];
   const inactive = disabled || loading;
+  const gradient = pill && variant === 'primary';
   return (
     <Pressable
       accessibilityRole="button"
@@ -57,9 +62,20 @@ export function Button({
         styles.base,
         size === 'lg' && styles.large,
         { backgroundColor: v.bg, borderColor: v.border },
+        pill && styles.pill,
+        pill && variant === 'tonal' && styles.flat,
+        pill && variant === 'primary' && !inactive && shadows.raised,
         inactive && styles.inactive,
         flex && styles.flex,
       ]}>
+      {gradient ? (
+        <LinearGradient
+          colors={[palette.brandGlow, palette.brand, palette.brandDeep]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={styles.gradient}
+        />
+      ) : null}
       {loading ? (
         <ActivityIndicator color={palette[v.fg]} />
       ) : (
@@ -85,6 +101,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   large: { minHeight: sizes.touchLarge, borderRadius: radii.card },
+  pill: { borderRadius: radii.full },
+  gradient: { ...StyleSheet.absoluteFill, borderRadius: radii.full },
+  flat: { borderColor: palette.transparent },
   content: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   inactive: { opacity: 0.45 },
   flex: { flex: 1 },

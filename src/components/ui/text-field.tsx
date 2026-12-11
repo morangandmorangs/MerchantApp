@@ -18,18 +18,19 @@ export function TextField({
   prefix,
   suffix,
   hint,
+  pill = false,
   ...rest
-}: TextInputProps & { label: string; icon?: IconName; prefix?: string; suffix?: string; hint?: string }) {
+}: TextInputProps & { label: string; icon?: IconName; prefix?: string; suffix?: string; hint?: string; pill?: boolean }) {
   const [hidden, setHidden] = useState(true);
   const [focused, setFocused] = useState(false);
   const isPassword = secureTextEntry === true;
 
   return (
     <View style={styles.wrap}>
-      <AppText variant="label" color="textMuted">
+      <AppText variant={pill ? 'captionBold' : 'label'} color={pill ? 'text' : 'textMuted'}>
         {label}
       </AppText>
-      <View style={[styles.field, focused && styles.focused]}>
+      <View style={[styles.field, pill && styles.pill, focused && styles.focused]}>
         {icon ? <Icon name={icon} size={20} color={focused ? 'brand' : 'textMuted'} /> : null}
         {prefix ? (
           <AppText variant="bodyBold" color="textMuted">
@@ -92,6 +93,7 @@ const styles = StyleSheet.create({
     borderColor: palette.border,
     backgroundColor: palette.surface,
   },
+  pill: { minHeight: sizes.touchLarge, borderRadius: radii.full, borderWidth: 1 },
   focused: { borderColor: palette.brand },
   input: {
     ...typography.body,

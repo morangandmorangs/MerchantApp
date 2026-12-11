@@ -9,6 +9,8 @@ export const palette = {
   brand: '#1E4D3A',
   /** The hero band behind the greeting and the sign-in header. */
   brandDeep: '#163A2C',
+  /** The light end of the brand gradient on a pill primary button. */
+  brandGlow: '#2F7D55',
   brandTint: '#E6F0E1',
   accent: '#F4B23E',
   accentInk: '#2A1A04',
