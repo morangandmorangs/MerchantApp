@@ -121,6 +121,15 @@ export const loginMutation: Options<LoginResult, { email: string; password: stri
   mutationFn: async (body) => (await apiRequest<Envelope<LoginResult>>('/merchants/login', { method: 'POST', body })).data,
 };
 
+/** Emails a six-digit code. The server answers the same whether or not the email has an account. */
+export const forgotPasswordMutation: Options<unknown, { email: string }> = {
+  mutationFn: async (body) => apiRequest('/merchants/password/forgot', { method: 'POST', body }),
+};
+
+export const resetPasswordMutation: Options<unknown, { email: string; code: string; newPassword: string }> = {
+  mutationFn: async (body) => apiRequest('/merchants/password/reset', { method: 'POST', body }),
+};
+
 export const registerMutation: Options<
   LoginResult,
   { name: string; email: string; password: string; phoneNumber: string; businessTypes: BusinessType[] }

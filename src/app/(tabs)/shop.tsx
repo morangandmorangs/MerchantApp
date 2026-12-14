@@ -1,4 +1,5 @@
-import { StyleSheet, Switch, View } from 'react-native';
+import { Link } from 'expo-router';
+import { Pressable, StyleSheet, Switch, View } from 'react-native';
 
 import { ShopHeader } from '@/components/shop-header';
 import { ShopPhotoCard } from '@/components/shop-photo/shop-photo-card';
@@ -6,6 +7,7 @@ import { AppText } from '@/components/ui/app-text';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Hero } from '@/components/ui/hero';
+import { Icon } from '@/components/ui/icon';
 import { IconBadge } from '@/components/ui/icon-badge';
 import { Screen } from '@/components/ui/screen';
 import { SectionHeader } from '@/components/ui/section-header';
@@ -53,6 +55,21 @@ export default function ShopScreen() {
           trackColor={{ true: palette.brand, false: palette.border }}
         />
       </Card>
+
+      <Link href="/wallet" asChild>
+        <Pressable accessibilityRole="link" className="active:opacity-70">
+          <Card style={styles.toggleRow}>
+            <IconBadge name="wallet" tone="brand" size={44} />
+            <View style={styles.fill}>
+              <AppText variant="bodyBold">Wallet</AppText>
+              <AppText variant="caption" color="textMuted">
+                Earnings are held 48 hours after delivery, then paid to your bank.
+              </AppText>
+            </View>
+            <Icon name="chevron-right" size={20} color="textMuted" />
+          </Card>
+        </Pressable>
+      </Link>
 
       <SectionHeader title="Account" />
       <Card>

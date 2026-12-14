@@ -1,65 +1,64 @@
 {
   "project_info": {
-    "project_number": "694386339361",
-    "project_id": "localmart-977b2",
-    "storage_bucket": "localmart-977b2.firebasestorage.app"
+    "project_number": "220880076198",
+    "project_id": "localmart-system",
+    "storage_bucket": "localmart-system.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:694386339361:android:2f0f558d1f7e20b82b3d60",
+        "mobilesdk_app_id": "1:220880076198:android:ab47d30479c2ccb12de367",
         "android_client_info": {
           "package_name": "com.localmart.customer"
         }
       },
-      "oauth_client": [
-        {
-          "client_id": "694386339361-o695u818eihaugolht2qomuiab1q2lkr.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
+      "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDDsFtYG70IlArm0YJ715YrC_FHMXAlSBs"
+          "current_key": "AIzaSyCMd0SLTZz6OA7QlMPFYo6J7DLqbRhlWfE"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "694386339361-o695u818eihaugolht2qomuiab1q2lkr.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
+          "other_platform_oauth_client": []
         }
       }
     },
     {
       "client_info": {
-        "mobilesdk_app_id": "1:694386339361:android:10648c35a7215f3f2b3d60",
+        "mobilesdk_app_id": "1:220880076198:android:f850c8ccade64af52de367",
         "android_client_info": {
-          "package_name": "com.localmart.merchant"
+          "package_name": "com.localmart.driver"
         }
       },
-      "oauth_client": [
-        {
-          "client_id": "694386339361-o695u818eihaugolht2qomuiab1q2lkr.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
+      "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDDsFtYG70IlArm0YJ715YrC_FHMXAlSBs"
+          "current_key": "AIzaSyCMd0SLTZz6OA7QlMPFYo6J7DLqbRhlWfE"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "694386339361-o695u818eihaugolht2qomuiab1q2lkr.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:220880076198:android:f71cd788bad69e6b2de367",
+        "android_client_info": {
+          "package_name": "com.localmart.merchant"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCMd0SLTZz6OA7QlMPFYo6J7DLqbRhlWfE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
         }
       }
     }

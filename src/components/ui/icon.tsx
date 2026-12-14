@@ -39,6 +39,7 @@ import {
   TriangleAlert,
   Truck,
   User,
+  Wallet,
   X,
   type LucideIcon,
 } from 'lucide-react-native';
@@ -86,6 +87,7 @@ const icons = {
   store: Store,
   truck: Truck,
   user: User,
+  wallet: Wallet,
   warning: TriangleAlert,
   'x-circle': CircleX,
 } as const satisfies Record<string, LucideIcon>;

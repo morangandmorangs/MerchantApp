@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon, type IconName } from '@/components/ui/icon';
 import { palette, radii, space, typography } from '@/constants/tokens';
 import { useDashboard, useShopSync } from '@/hooks/use-shop';
+import { usePushRegistration } from '@/lib/push';
 
 /** Height of the tab bar above the home indicator. */
 const BAR_HEIGHT = 64;
@@ -15,6 +16,7 @@ function TabIcon({ name, focused }: { name: IconName; focused: boolean }) {
 /** Every tab draws its own green band (`Hero` / `PageHero`), so none shows a navigation header. */
 export default function TabsLayout() {
   useShopSync();
+  usePushRegistration();
   const { newOrders } = useDashboard();
   const insets = useSafeAreaInsets();
   return (

@@ -1,7 +1,7 @@
 import { Link, useIsFocused, type Href } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Image, type ImageSourcePropType, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { palette, radii, sizes, space } from '@/constants/tokens';
@@ -14,7 +14,7 @@ import { Icon, type IconName } from './icon';
  * so the screen using it hides its navigation header, and it turns the status bar light while its screen
  * is in view. `overlap` adds room at the bottom for a card pulled up over the band's edge.
  */
-export function Hero({ children, overlap = 0 }: { children: ReactNode; overlap?: number }) {
+export function Hero({ children, overlap = 0, art }: { children: ReactNode; overlap?: number; art?: ImageSourcePropType }) {
   const insets = useSafeAreaInsets();
   const focused = useIsFocused();
   return (
@@ -23,6 +23,8 @@ export function Hero({ children, overlap = 0 }: { children: ReactNode; overlap?:
       {/* Two soft rings, for depth. */}
       <View style={[styles.ring, styles.ringLarge]} />
       <View style={[styles.ring, styles.ringSmall]} />
+      {/* Transparent artwork on the right, behind the content. Decorative, so hidden from screen readers. */}
+      {art ? <Image source={art} style={styles.art} resizeMode="contain" accessible={false} /> : null}
       {children}
     </View>
   );
@@ -130,6 +132,8 @@ const styles = StyleSheet.create({
     borderBottomRightRadius: radii.sheet,
     overflow: 'hidden',
   },
+  // At the right edge, with its foot just above the sheet that overlaps the band's bottom.
+  art: { position: 'absolute', right: -space.md, bottom: radii.sheet - space.sm, width: 210, height: 140 },
   ring: { position: 'absolute', borderRadius: radii.full, backgroundColor: palette.onBrandFaint },
   ringLarge: { width: 260, height: 260, top: -90, right: -80 },
   ringSmall: { width: 140, height: 140, bottom: -60, left: -40 },

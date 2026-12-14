@@ -85,6 +85,7 @@ function RootNavigator() {
         <Stack.Protected guard={signedIn && session.canOperate}>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="order/[id]" options={{ title: 'Order' }} />
+          <Stack.Screen name="wallet" options={{ title: 'Wallet' }} />
         </Stack.Protected>
         <Stack.Protected guard={signedIn && !session.canOperate}>
           <Stack.Screen name="hold" options={{ title: 'Your account' }} />
@@ -92,6 +93,7 @@ function RootNavigator() {
         <Stack.Protected guard={!signedIn}>
           <Stack.Screen name="login" options={{ headerShown: false }} />
           <Stack.Screen name="signup" options={{ headerShown: false }} />
+          <Stack.Screen name="forgot-password" options={{ title: 'Reset password' }} />
         </Stack.Protected>
       </Stack>
     </ThemeProvider>

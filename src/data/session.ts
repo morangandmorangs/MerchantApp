@@ -2,15 +2,18 @@ import { Platform } from 'react-native';
 
 import type { BusinessType } from '@/data/business-types';
 import {
+  forgotPasswordMutation,
   googleLoginMutation,
   loginMutation,
   phoneLoginMutation,
   profileQuery,
   registerMutation,
+  resetPasswordMutation,
   submitDocumentsMutation,
   uploadDocumentMutation,
 } from '@/api/merchant';
 import { errorMessage } from '@/api/errors';
+import { unregisterDevice } from '@/lib/push';
 import { runMutation } from '@/api/mutate';
 import { queryClient } from '@/api/query-client';
 import { useAppSelector } from '@/store/hooks';
@@ -58,6 +61,8 @@ async function run<T>(promise: Promise<T>): Promise<T> {
 const { dispatch } = store;
 
 export const signOut = async () => {
+  // First, while still signed in: stop this shop's alerts reaching this phone.
+  await unregisterDevice();
   dispatch(signedOut());
 };
 
@@ -86,6 +91,16 @@ function startSession({ token, ...profile }: Profile & { token: string }) {
 
 export async function signIn(email: string, password: string) {
   startSession(await run(runMutation(loginMutation, { email, password })));
+}
+
+/** Emails the shop a reset code. */
+export async function requestPasswordReset(email: string) {
+  await run(runMutation(forgotPasswordMutation, { email }));
+}
+
+/** Sets a new password with the emailed code. It doesn't sign in: the shop does that next. */
+export async function resetPassword(input: { email: string; code: string; newPassword: string }) {
+  await run(runMutation(resetPasswordMutation, input));
 }
 
 export async function register(input: { name: string; email: string; password: string; phoneNumber: string; businessTypes: BusinessType[] }) {
