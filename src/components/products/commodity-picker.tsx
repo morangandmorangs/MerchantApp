@@ -60,7 +60,9 @@ export function SelectForm({ option, onDone }: { option: CommodityOption; onDone
           <TextField
             label="Your price"
             value={price}
-            onChangeText={setPrice}
+            onChangeText={(t) => setPrice(t.replace(/[^\d.]/g, '').replace(/^(\d*\.?\d{0,2}).*$/, '$1'))}
+            maxLength={9}
+            error={price.trim() !== '' && parsePrice(price) === null ? 'Enter a price above ₹0, like 280 or 280.50.' : null}
             keyboardType="decimal-pad"
             placeholder="280"
             prefix="₹"
@@ -71,7 +73,9 @@ export function SelectForm({ option, onDone }: { option: CommodityOption; onDone
           <TextField
             label="Stock on hand"
             value={stock}
-            onChangeText={setStock}
+            onChangeText={(t) => setStock(t.replace(/\D/g, ''))}
+            maxLength={6}
+            error={parseStock(stock) === null ? 'Enter a whole number of packs.' : null}
             keyboardType="number-pad"
             placeholder="0"
             suffix="packs"

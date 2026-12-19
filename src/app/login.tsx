@@ -15,6 +15,7 @@ import { palette, radii, sizes, space } from "@/constants/tokens";
 import { googleConfigured, useGoogleSignIn } from "@/data/google-auth";
 import { signIn, signInWithGoogle, signInWithPhone } from "@/data/session";
 import { phoneOtpAvailable } from "@/lib/phone-auth";
+import { phoneDigits, phoneError } from "@/lib/validation";
 
 type Mode = "email" | "phone";
 
@@ -172,7 +173,7 @@ export default function LoginScreen() {
                     <Divider label='or continue with phone' />
                     <Button
                       pill
-                      label='Text me a code'
+                      label='Send OTP'
                       variant='tonal'
                       leadingIcon='phone'
                       size='lg'
@@ -189,7 +190,8 @@ export default function LoginScreen() {
                   label='Phone number'
                   icon='phone'
                   value={phone}
-                  onChangeText={setPhone}
+                  onChangeText={(t) => setPhone(phoneDigits(t))}
+                  error={phoneError(phone)}
                   keyboardType='phone-pad'
                   maxLength={10}
                   autoComplete='tel'
@@ -198,7 +200,7 @@ export default function LoginScreen() {
                 />
                 <PhoneOtpFlow
                   phone={phoneOk ? phone.trim() : null}
-                  label='Text me a code'
+                  label='Send OTP'
                   disabled={busy}
                   onToken={(idToken) => signInWithPhone(idToken)}
                 />

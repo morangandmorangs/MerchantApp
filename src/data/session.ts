@@ -12,6 +12,7 @@ import {
   submitDocumentsMutation,
   uploadDocumentMutation,
 } from '@/api/merchant';
+import { apiRequest, type Envelope } from '@/api/client';
 import { errorMessage } from '@/api/errors';
 import { unregisterDevice } from '@/lib/push';
 import { runMutation } from '@/api/mutate';
@@ -65,6 +66,16 @@ export const signOut = async () => {
   await unregisterDevice();
   dispatch(signedOut());
 };
+
+/**
+ * Deletes this shop's account on the server, then signs out. The server refuses (409) while an order or
+ * delivery is still in progress, and the message says so. The server already removed this phone's push token.
+ */
+export async function deleteAccount() {
+  await run(apiRequest<Envelope<null>>('/merchants/me', { method: 'DELETE' }));
+  queryClient.clear();
+  dispatch(signedOut());
+}
 
 /** On launch: if a token was restored from secure storage, confirm it with the server; otherwise show sign-in. */
 export async function restoreSession() {

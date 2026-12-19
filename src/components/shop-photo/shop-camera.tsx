@@ -175,7 +175,7 @@ function Capture({ onClose }: { onClose: () => void }) {
       </View>
       <View style={[styles.panel, { paddingBottom: insets.bottom + space.lg }]}>
         <View style={styles.chip} accessibilityLiveRegion="polite">
-          <View style={[styles.dot, { backgroundColor: problem ? palette.accent : palette.live }]} />
+          <View style={[styles.dot, { backgroundColor: problem ? palette.caution : palette.live }]} />
           <AppText variant="captionBold" color="onBrand" style={styles.fillText}>
             {problem ?? `Location ready · ±${Math.round(fix?.accuracyM ?? 0)} m`}
           </AppText>
