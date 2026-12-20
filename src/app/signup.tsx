@@ -15,6 +15,7 @@ import { palette, radii, space } from "@/constants/tokens";
 import type { BusinessType } from "@/data/business-types";
 import { googleConfigured, useGoogleSignIn } from "@/data/google-auth";
 import { register, signInWithGoogle, signInWithPhone } from "@/data/session";
+import { emailError, nameError, phoneDigits, phoneError } from "@/lib/validation";
 
 const PHONE = /^[6-9]\d{9}$/;
 const EMAIL = /^\S+@\S+\.\S+$/;
@@ -33,6 +34,7 @@ export default function SignupScreen() {
   const phoneOk = PHONE.test(phone.trim());
   const emailReady =
     name.trim() !== "" &&
+    nameError(name) === null &&
     phoneOk &&
     EMAIL.test(email.trim()) &&
     password.length >= 6 &&
@@ -99,6 +101,8 @@ export default function SignupScreen() {
                 icon='user'
                 value={name}
                 onChangeText={setName}
+                error={nameError(name)}
+                maxLength={80}
                 autoCapitalize='words'
                 placeholder='Shop owner’s name'
               />
@@ -107,7 +111,8 @@ export default function SignupScreen() {
                 label='Phone number'
                 icon='phone'
                 value={phone}
-                onChangeText={setPhone}
+                onChangeText={(t) => setPhone(phoneDigits(t))}
+                error={phoneError(phone)}
                 keyboardType='phone-pad'
                 maxLength={10}
                 autoComplete='tel'
@@ -120,6 +125,7 @@ export default function SignupScreen() {
                 icon='mail'
                 value={email}
                 onChangeText={setEmail}
+                error={emailError(email)}
                 keyboardType='email-address'
                 autoComplete='email'
                 placeholder='shop@example.com'
@@ -169,7 +175,7 @@ export default function SignupScreen() {
 
             <PhoneOtpFlow
               phone={phoneOk ? phone.trim() : null}
-              label='Sign up with a text-message code (fill in the details above)'
+              label='Sign up with OTP (fill in the details above)'
               disabled={
                 busy ||
                 !phoneOk ||

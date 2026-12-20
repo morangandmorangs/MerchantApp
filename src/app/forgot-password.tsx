@@ -54,7 +54,7 @@ export default function ForgotPasswordScreen() {
             label='Code'
             icon='lock'
             value={code}
-            onChangeText={setCode}
+            onChangeText={(t) => setCode(t.replace(/\D/g, ''))}
             keyboardType='number-pad'
             maxLength={6}
             autoComplete='one-time-code'

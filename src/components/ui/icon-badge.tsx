@@ -8,7 +8,7 @@ export type Tone = 'brand' | 'accent' | 'info' | 'success' | 'warning' | 'danger
 
 const tones: Record<Tone, { bg: PaletteColor; fg: PaletteColor }> = {
   brand: { bg: 'brandTint', fg: 'brand' },
-  accent: { bg: 'accentTint', fg: 'warning' },
+  accent: { bg: 'accentTint', fg: 'accentInk' },
   info: { bg: 'infoTint', fg: 'info' },
   success: { bg: 'successTint', fg: 'success' },
   warning: { bg: 'warningTint', fg: 'warning' },
